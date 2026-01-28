@@ -1,0 +1,11 @@
+# public/.htaccess
+# تفعيل الروتات بدون index.php (مثل /test-db)
+RewriteEngine On
+
+# إذا كان الطلب ملف/مجلد فعلي لا نعيد كتابته
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# غير ذلك: مرّر كل شيء إلى index.php
+RewriteRule ^ index.php [L]

@@ -1,0 +1,428 @@
+/* Velzon-lite RTL (Light + Dark ready) */
+:root{
+  --vz-body-bg:#f3f6f9;
+  --vz-body-color:#212529;
+  --vz-card-bg:#ffffff;
+  --vz-border:#e9ebec;
+  --vz-muted:#6c757d;
+  --vz-primary:#405189;
+  --vz-success:#0ab39c;
+  --vz-warning:#f7b84b;
+  --vz-danger:#f06548;
+  --vz-info:#299cdb;
+  --vz-shadow:0 .125rem .25rem rgba(0,0,0,.06);
+  --vz-radius:14px;
+
+  /* Sidebar + Topbar sizes */
+  --vz-sidebar-w: 260px;
+  --vz-topbar-h: 64px;
+}
+
+html[data-theme="dark"]{
+  /* متوسط (أريح للعين) */
+  --vz-body-bg:#0f172a;
+  --vz-body-color:#e5e7eb;
+  --vz-card-bg:#111c33;
+  --vz-border:#22304d;
+  --vz-muted:#9ca3af;
+  --vz-primary:#8b9af5;
+  --vz-success:#34d399;
+  --vz-warning:#fbbf24;
+  --vz-danger:#fb7185;
+  --vz-info:#38bdf8;
+  --vz-shadow:0 .125rem .25rem rgba(0,0,0,.35);
+}
+
+body{
+  background:var(--vz-body-bg) !important;
+  color:var(--vz-body-color) !important;
+  font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+}
+
+a{ text-decoration:none; }
+
+.vz-page-title{
+  font-weight:700;
+  letter-spacing:.2px;
+}
+
+.vz-subtitle{
+  color:var(--vz-muted);
+}
+
+.vz-card{
+  background:var(--vz-card-bg);
+  border:1px solid var(--vz-border);
+  border-radius:var(--vz-radius);
+  box-shadow:var(--vz-shadow);
+}
+
+.vz-card:hover{
+  transform: translateY(-1px);
+  transition: .12s ease;
+}
+
+.vz-kpi{
+  padding:16px;
+}
+
+.vz-kpi .vz-icon{
+  width:42px;height:42px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:12px;
+  background:rgba(64,81,137,.12);
+  color:var(--vz-primary);
+}
+
+html[data-theme="dark"] .vz-kpi .vz-icon{
+  background:rgba(139,154,245,.16);
+}
+
+.vz-kpi .vz-number{
+  font-size:28px;
+  font-weight:800;
+  line-height:1.1;
+}
+
+.vz-kpi .vz-label{
+  color:var(--vz-muted);
+  font-size:13px;
+  margin-top:4px;
+}
+
+.vz-badge{
+  border-radius:999px;
+  padding:.3rem .55rem;
+  font-size:12px;
+  border:1px solid var(--vz-border);
+}
+
+.vz-badge.danger{ color:var(--vz-danger); background:rgba(240,101,72,.12); border-color:rgba(240,101,72,.25); }
+.vz-badge.warning{ color:var(--vz-warning); background:rgba(247,184,75,.12); border-color:rgba(247,184,75,.25); }
+.vz-badge.success{ color:var(--vz-success); background:rgba(10,179,156,.12); border-color:rgba(10,179,156,.25); }
+.vz-badge.info{ color:var(--vz-info); background:rgba(41,156,219,.12); border-color:rgba(41,156,219,.25); }
+
+.vz-table{
+  background:var(--vz-card-bg);
+  border:1px solid var(--vz-border);
+  border-radius:var(--vz-radius);
+  overflow:hidden;
+}
+
+.vz-table table{
+  margin:0;
+  color:var(--vz-body-color);
+}
+
+.vz-table thead th{
+  background:rgba(0,0,0,.02);
+  color:var(--vz-muted);
+  font-weight:700;
+  border-bottom:1px solid var(--vz-border) !important;
+}
+
+html[data-theme="dark"] .vz-table thead th{
+  background:rgba(255,255,255,.03);
+}
+
+.vz-table tbody td{
+  border-top:1px solid var(--vz-border) !important;
+  vertical-align:middle;
+}
+
+.vz-table tbody tr:hover{
+  background:rgba(64,81,137,.06);
+}
+
+html[data-theme="dark"] .vz-table tbody tr:hover{
+  background:rgba(139,154,245,.10);
+}
+
+.vz-tabs .nav-link{
+  color:var(--vz-muted);
+  border:none !important;
+  border-radius:12px !important;
+  padding:.55rem .9rem;
+}
+.vz-tabs .nav-link.active{
+  background:var(--vz-card-bg);
+  color:var(--vz-body-color);
+  border:1px solid var(--vz-border) !important;
+  box-shadow:var(--vz-shadow);
+}
+
+.vz-btn{
+  border-radius:12px;
+  border:1px solid var(--vz-border);
+  background:var(--vz-card-bg);
+  color:var(--vz-body-color);
+  padding:.5rem .75rem;
+}
+.vz-btn:hover{ filter:brightness(.98); }
+
+.vz-btn-primary{
+  background:var(--vz-primary);
+  border-color:var(--vz-primary);
+  color:white;
+}
+.vz-btn-primary:hover{ filter:brightness(.95); }
+
+.vz-theme-toggle{
+  width:42px;height:42px;
+  border-radius:12px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  border:1px solid var(--vz-border);
+  background:var(--vz-card-bg);
+  color:var(--vz-body-color);
+}
+
+/* ---------------------------
+   Sidebar + Topbar (Lite)
+   --------------------------- */
+.vz-topbar{
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+  background: var(--vz-card-bg);
+  border-bottom: 1px solid var(--vz-border);
+}
+.vz-topbar-inner{
+  height: var(--vz-topbar-h);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  padding: 0 14px;
+}
+.vz-topbar-title{
+  font-weight: 700;
+  color: var(--vz-body-color);
+  white-space: nowrap;
+  overflow:hidden;
+  text-overflow: ellipsis;
+}
+.vz-topbar-actions{ display:flex; align-items:center; gap:10px; }
+.vz-icon-btn{
+  width:42px;height:42px;
+  border-radius:12px;
+  border:1px solid var(--vz-border);
+  background: var(--vz-card-bg);
+  color: var(--vz-body-color);
+}
+.vz-icon-btn:hover{ filter:brightness(.98); }
+
+/* Topbar search (Velzon-like) */
+.vz-search{
+  position: relative;
+  width: 320px;
+}
+.vz-search i{
+  position:absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--vz-muted);
+  pointer-events:none;
+}
+.vz-search .form-control{
+  padding-right: 38px;
+  border-radius: 12px;
+  background: rgba(0,0,0,.02);
+  border: 1px solid var(--vz-border);
+}
+html[data-theme="dark"] .vz-search .form-control{
+  background: rgba(255,255,255,.04);
+}
+
+.vz-user-btn{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  border-radius: 14px;
+  border: 1px solid var(--vz-border);
+  background: var(--vz-card-bg);
+  color: var(--vz-body-color);
+  padding: 6px 10px;
+}
+.vz-avatar{
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(64,81,137,.12);
+  color: var(--vz-primary);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight: 800;
+}
+.vz-user-name{ font-weight: 700; font-size: 13px; line-height: 1.1; }
+.vz-user-role{ color: var(--vz-muted); font-size: 11px; }
+
+.vz-topbar-sub{
+  border-top: 1px solid var(--vz-border);
+  background: var(--vz-body-bg);
+}
+.vz-topbar-sub-inner{
+  height: 44px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding: 0 14px;
+}
+.vz-topbar-sub .breadcrumb{ --bs-breadcrumb-divider: ">"; }
+.vz-topbar-sub .breadcrumb-item a{ color: var(--vz-muted); }
+.vz-topbar-sub .breadcrumb-item.active{ color: var(--vz-body-color); }
+
+/* Sidebar collapsed (desktop) */
+html.vz-sidebar-collapsed{
+  --vz-sidebar-w: 84px;
+}
+html.vz-sidebar-collapsed .vz-brand-text,
+html.vz-sidebar-collapsed .vz-nav-link span,
+html.vz-sidebar-collapsed .vz-sidebar-footer span{
+  display:none;
+}
+html.vz-sidebar-collapsed .vz-nav-link{ justify-content:center; }
+
+.vz-sidebar{
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: var(--vz-sidebar-w);
+  height: 100vh;
+  /* Keep sidebar above topbar to avoid the "topbar over sidebar" issue */
+  z-index: 1040;
+  background: #0b1220;
+  color: rgba(255,255,255,.92);
+  display:flex;
+  flex-direction:column;
+  border-left: 1px solid rgba(255,255,255,.08);
+}
+[data-theme="dark"] .vz-sidebar{
+  background: #0b1220;
+}
+.vz-sidebar-header{
+  padding: 16px 16px 10px 16px;
+}
+.vz-brand{ display:flex; align-items:center; gap:10px; }
+.vz-dot{
+  width:10px;height:10px;border-radius:50%;
+  background: var(--vz-primary);
+  box-shadow: 0 0 0 4px rgba(64,81,255,.15);
+}
+.vz-brand-text{ font-weight:800; letter-spacing:.2px; }
+
+.vz-sidebar-nav{
+  padding: 8px;
+  display:flex;
+  flex-direction:column;
+  gap: 6px;
+}
+.vz-menu-title{
+  margin: 12px 8px 6px;
+  font-size: 11px;
+  letter-spacing: .08em;
+  color: rgba(255,255,255,.55);
+  text-transform: uppercase;
+}
+.vz-nav-link{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  color: rgba(255,255,255,.86);
+  text-decoration:none;
+}
+.vz-nav-link i{ font-size: 1.05rem; opacity:.95; }
+.vz-nav-link:hover{
+  background: rgba(255,255,255,.08);
+  color: #fff;
+}
+.vz-nav-link.active{
+  background: rgba(64,81,255,.22);
+  color: #fff;
+  border: 1px solid rgba(64,81,255,.35);
+}
+
+.vz-offcanvas{
+  background: #0b1220;
+  color: rgba(255,255,255,.92);
+}
+.vz-offcanvas .btn-close{ filter: invert(1) grayscale(100%); opacity:.9; }
+
+.vz-sidebar-footer{
+  margin-top:auto;
+  padding: 10px;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+
+/* content shift on desktop (fixed)
+   - Use body padding so Bootstrap .container doesn't break/center incorrectly
+   - Keeps content from sitting under the sidebar
+*/
+@media (min-width: 992px){
+  body.vz-has-sidebar{
+    padding-right: calc(var(--vz-sidebar-w) + 24px);
+  }
+  /* Visually reserve the sidebar area so the topbar doesn't draw over it */
+  body.vz-has-sidebar .vz-topbar{
+    margin-right: var(--vz-sidebar-w);
+  }
+  body.vz-has-sidebar .container,
+  body.vz-has-sidebar .container-fluid{
+    margin-right: auto;
+  }
+}
+
+/* mobile offcanvas theme */
+.vz-offcanvas.offcanvas{
+  background: #0b1220;
+  color: rgba(255,255,255,.92);
+}
+.vz-offcanvas .btn-close{
+  filter: invert(1) grayscale(1);
+}
+
+/* Ensure dropdowns/menus appear above the fixed sidebar */
+.dropdown-menu{ z-index: 1055 !important; }
+.select2-container--open{ z-index: 1055 !important; }
+.flatpickr-calendar{ z-index: 1055 !important; }
+
+/* Hide white topbar container (dark mode toggle box) in settlements page only */
+body.page-settlements .vz-topbar,
+body.page-settlements .vz-topbar-inner,
+body.page-settlements .topbar-shadow{
+  display: none !important;
+}
+
+/* Remove reserved space if any */
+body.page-settlements{
+  padding-top: 0 !important;
+}
+
+/* PATCH v1.5.2d: Fix topbar overlapping sidebar (Desktop RTL) */
+@media (min-width: 992px){
+  /* Ensure the topbar keeps space for sidebar area */
+  body.vz-has-sidebar .vz-topbar{ margin-right: var(--vz-sidebar-w) !important; width: calc(100% - var(--vz-sidebar-w)) !important; }
+  /* When sidebar is collapsed */
+  html.vz-sidebar-collapsed body.vz-has-sidebar .vz-topbar{ margin-right: var(--vz-sidebar-w) !important; width: calc(100% - var(--vz-sidebar-w)) !important; }
+}
+
+/* PATCH v1.5.2d: Fix topbar overlapping sidebar (Desktop RTL) */
+@media (min-width: 992px){
+  /* Ensure the topbar keeps space for sidebar area */
+  body.vz-has-sidebar .vz-topbar{
+    margin-right: var(--vz-sidebar-w) !important;
+    width: calc(100% - var(--vz-sidebar-w)) !important;
+  }
+  /* When sidebar is collapsed (see html.vz-sidebar-collapsed) */
+  html.vz-sidebar-collapsed body.vz-has-sidebar .vz-topbar{
+    margin-right: var(--vz-sidebar-w) !important;
+    width: calc(100% - var(--vz-sidebar-w)) !important;
+  }
+}
